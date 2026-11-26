@@ -114,7 +114,8 @@ const downloadImage = async () => {
   try {
     // Fetch the image as a binary blob
     const response = await axios.get(uploadedImage.value, {
-      responseType: 'blob'
+      responseType: 'blob',
+      validateStatus: (status) => (status >= 200 && status < 300) || status === 304,
     });
     
     // Create a local blob URL
@@ -140,7 +141,7 @@ const downloadImage = async () => {
 <template>
   <main class="editor-container">
     <header class="header">
-      <h1>Node & Sharp Image Editor</h1>
+      <h1>Lamex Image Editor</h1>
       <p class="subtitle">Upload, transform, and style your images seamlessly</p>
     </header>
 
